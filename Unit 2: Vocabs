@@ -1,0 +1,338 @@
+import tkinter as tk
+from tkinter import ttk
+import random
+
+class FlashcardApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Russian Vocabulary Flashcards - Урок №2")
+        self.root.geometry("800x600")
+        self.root.configure(bg="#f0f0f0")
+        
+        # Vocabulary data organized by categories
+        self.vocabulary = {
+            "Family / Relations": [
+                ("ба́бушка", "grandmother"),
+                ("брат", "brother"),
+                ("внук", "grandson"),
+                ("вну́чка", "granddaughter"),
+                ("двою́родная сестра́", "cousin (f)"),
+                ("двою́родный бра́т", "cousin (m)"),
+                ("де́душка", "grandfather"),
+                ("де́ти", "children"),
+                ("дочь", "daughter"),
+                ("дя́дя", "uncle"),
+                ("жена́", "wife"),
+                ("мать", "mother"),
+                ("муж", "husband"),
+                ("оте́ц", "father"),
+                ("роди́тели", "parents"),
+                ("семья́", "family"),
+                ("сестра́", "sister"),
+                ("сын", "son"),
+                ("тётя", "aunt"),
+            ],
+            "Housing": [
+                ("а́дрес", "address"),
+                ("балко́н", "balcony"),
+                ("ва́нная", "bathroom (sink+tub)"),
+                ("го́род", "city, town"),
+                ("гости́ная", "living room"),
+                ("дверь", "door"),
+                ("дом", "house, home, apartment building"),
+                ("кварти́ра", "apartment"),
+                ("ко́мната", "room"),
+                ("ку́хня", "kitchen, cuisine"),
+                ("общежи́тие", "dormitory"),
+                ("окно́", "window"),
+                ("потоло́к", "ceiling"),
+                ("проспе́кт", "avenue, prospect"),
+                ("спа́льня", "bedroom"),
+                ("столо́вая", "dining room"),
+                ("туале́т", "bathroom (room with toilet)"),
+                ("у́лица", "street"),
+            ],
+            "Furnishings": [
+                ("зе́ркало", "mirror"),
+                ("карти́на", "picture; painting"),
+                ("крова́ть", "bed"),
+                ("стол", "table"),
+                ("стул", "chair"),
+                ("телеви́зор", "television"),
+                ("ту́мбочка", "nightstand"),
+                ("шкаф", "wardrobe"),
+            ],
+            "Nationalities": [
+                ("англича́нин", "English"),
+                ("армяни́н", "Armenian"),
+                ("белору́с", "Belarussian"),
+                ("буря́т", "Buriat"),
+                ("ирла́ндец", "Irish"),
+                ("испа́нец", "Spaniard"),
+                ("италья́нец", "Italian"),
+                ("кана́дец", "Canadian"),
+                ("кита́ец", "Chinese"),
+                ("мексика́нец", "Mexican"),
+                ("не́мец", "German"),
+                ("россия́нин", "citizen of Russian Federation"),
+                ("тата́рин", "Tatar"),
+                ("узбе́к", "Uzbek"),
+                ("украи́нец", "Ukrainian"),
+                ("францу́з", "French"),
+                ("япо́нец", "Japanese"),
+            ],
+            "People": [
+                ("бизнесме́н", "business man"),
+                ("де́вушка", "(teen) girl, young woman"),
+                ("мужчи́на", "man"),
+                ("преподава́тель", "teacher, instructor (post-secondary)"),
+                ("рок-музыка́нт", "rock musician"),
+                ("сосе́д", "neighbor (male)"),
+                ("сосе́дка", "neighbor (female)"),
+                ("спортсме́н", "athlete"),
+                ("учи́тель", "(school) teacher (man)"),
+                ("учи́тельница", "(school) teacher (woman)"),
+                ("хозя́ин", "host"),
+                ("хозя́йка", "hostess"),
+                ("худо́жник", "artist"),
+            ],
+            "Adjectives": [
+                ("бе́лый", "white"),
+                ("беста́ктный", "tactless"),
+                ("большо́й", "big, large"),
+                ("ве́жливый", "polite"),
+                ("высо́кий", "high, tall"),
+                ("до́брый", "good, kind"),
+                ("интере́сный", "interesting"),
+                ("краси́вый", "pretty, beautiful, handsome"),
+                ("кра́сный", "red"),
+                ("люби́мый", "favorite"),
+                ("ма́ленький", "small, little"),
+                ("мла́дший", "younger"),
+                ("молодо́й", "young"),
+                ("некраси́вый", "ugly"),
+                ("но́вый", "new"),
+                ("норма́льный", "normal, usual"),
+                ("обы́чный", "ordinary"),
+                ("плохо́й", "bad, poor (quality)"),
+                ("прия́тный", "pleasant"),
+                ("све́тлый", "bright, light"),
+                ("серьёзный", "earnest, serious-minded"),
+                ("ста́рший", "older, elder"),
+                ("ста́рый", "old"),
+                ("удо́бный", "convenient comfortable"),
+                ("ужа́сный", "horrible, awful"),
+                ("хоро́ший", "good"),
+                ("чёрный", "black"),
+            ],
+            "Numbers": [
+                ("оди́ннадцать", "11"),
+                ("двена́дцать", "12"),
+                ("трина́дцать", "13"),
+                ("четы́рнадцать", "14"),
+                ("пятна́дцать", "15"),
+                ("шестна́дцать", "16"),
+                ("семна́дцать", "17"),
+                ("восемна́дцать", "18"),
+                ("девятна́дцать", "19"),
+                ("два́дцать", "20"),
+                ("три́дцать", "30"),
+                ("со́рок", "40"),
+                ("пятьдеся́т", "50"),
+                ("шестьдеся́т", "60"),
+                ("се́мьдесят", "70"),
+                ("во́семьдесят", "80"),
+                ("девяно́сто", "90"),
+                ("сто", "100"),
+            ],
+            "Adverbs": [
+                ("бли́зко", "near, close"),
+                ("вме́сте", "together"),
+                ("замеча́тельно", "terrific"),
+                ("наконе́ц-то", "finally"),
+                ("недалеко́", "not far, near"),
+                ("поня́тно", "(It's) understandable"),
+                ("ря́дом", "nearby, right next door"),
+                ("сейча́с", "now"),
+                ("сле́ва", "on the left"),
+                ("совсе́м недалеко́", "quite nearby"),
+                ("спра́ва", "on the right"),
+                ("тепе́рь", "now"),
+            ],
+        }
+        
+        # Flatten all vocabulary
+        self.all_cards = []
+        for category, words in self.vocabulary.items():
+            for russian, english in words:
+                self.all_cards.append((russian, english, category))
+        
+        # State variables
+        self.current_category = "All Categories"
+        self.current_cards = self.all_cards.copy()
+        self.current_index = 0
+        self.show_russian = True
+        self.is_flipped = False
+        
+        # Shuffle cards
+        random.shuffle(self.current_cards)
+        
+        self.setup_ui()
+        self.show_card()
+    
+    def setup_ui(self):
+        # Title
+        title_frame = tk.Frame(self.root, bg="#4a90e2", height=60)
+        title_frame.pack(fill=tk.X)
+        title_frame.pack_propagate(False)
+        
+        title_label = tk.Label(title_frame, text="Russian Vocabulary Flashcards",
+                               font=("Arial", 20, "bold"), bg="#4a90e2", fg="white")
+        title_label.pack(pady=15)
+        
+        # Category selector
+        control_frame = tk.Frame(self.root, bg="#f0f0f0")
+        control_frame.pack(pady=10)
+        
+        tk.Label(control_frame, text="Category:", font=("Arial", 12),
+                bg="#f0f0f0").pack(side=tk.LEFT, padx=5)
+        
+        categories = ["All Categories"] + list(self.vocabulary.keys())
+        self.category_var = tk.StringVar(value="All Categories")
+        category_menu = ttk.Combobox(control_frame, textvariable=self.category_var,
+                                    values=categories, state="readonly", width=30)
+        category_menu.pack(side=tk.LEFT, padx=5)
+        category_menu.bind("<<ComboboxSelected>>", self.change_category)
+        
+        # Direction toggle
+        self.direction_var = tk.StringVar(value="Russian → English")
+        direction_btn = tk.Button(control_frame, textvariable=self.direction_var,
+                                 command=self.toggle_direction, font=("Arial", 10),
+                                 bg="#e8e8e8", padx=10)
+        direction_btn.pack(side=tk.LEFT, padx=10)
+        
+        # Card display area
+        card_frame = tk.Frame(self.root, bg="white", relief=tk.RAISED, bd=2)
+        card_frame.pack(pady=20, padx=50, fill=tk.BOTH, expand=True)
+        
+        # Category label
+        self.category_label = tk.Label(card_frame, text="", font=("Arial", 10, "italic"),
+                                      bg="white", fg="#666")
+        self.category_label.pack(pady=10)
+        
+        # Card content
+        self.card_label = tk.Label(card_frame, text="", font=("Arial", 32, "bold"),
+                                   bg="white", wraplength=600, justify=tk.CENTER)
+        self.card_label.pack(expand=True)
+        
+        # Click to flip instruction
+        flip_label = tk.Label(card_frame, text="Click card to flip",
+                            font=("Arial", 10, "italic"), bg="white", fg="#999")
+        flip_label.pack(pady=10)
+        
+        # Make card clickable
+        card_frame.bind("<Button-1>", lambda e: self.flip_card())
+        self.card_label.bind("<Button-1>", lambda e: self.flip_card())
+        self.category_label.bind("<Button-1>", lambda e: self.flip_card())
+        
+        # Progress label
+        self.progress_label = tk.Label(self.root, text="", font=("Arial", 12),
+                                      bg="#f0f0f0")
+        self.progress_label.pack(pady=5)
+        
+        # Navigation buttons
+        nav_frame = tk.Frame(self.root, bg="#f0f0f0")
+        nav_frame.pack(pady=15)
+        
+        prev_btn = tk.Button(nav_frame, text="← Previous", command=self.prev_card,
+                           font=("Arial", 12), bg="#e8e8e8", padx=20, pady=10)
+        prev_btn.pack(side=tk.LEFT, padx=10)
+        
+        shuffle_btn = tk.Button(nav_frame, text="🔀 Shuffle", command=self.shuffle_cards,
+                              font=("Arial", 12), bg="#ffd700", padx=20, pady=10)
+        shuffle_btn.pack(side=tk.LEFT, padx=10)
+        
+        next_btn = tk.Button(nav_frame, text="Next →", command=self.next_card,
+                           font=("Arial", 12), bg="#e8e8e8", padx=20, pady=10)
+        next_btn.pack(side=tk.LEFT, padx=10)
+        
+        # Keyboard bindings
+        self.root.bind("<Left>", lambda e: self.prev_card())
+        self.root.bind("<Right>", lambda e: self.next_card())
+        self.root.bind("<space>", lambda e: self.flip_card())
+    
+    def show_card(self):
+        if not self.current_cards:
+            self.card_label.config(text="No cards in this category")
+            self.category_label.config(text="")
+            self.progress_label.config(text="0 / 0")
+            return
+        
+        russian, english, category = self.current_cards[self.current_index]
+        
+        if self.is_flipped:
+            if self.show_russian:
+                self.card_label.config(text=english, fg="#2c5aa0")
+            else:
+                self.card_label.config(text=russian, fg="#c41e3a")
+        else:
+            if self.show_russian:
+                self.card_label.config(text=russian, fg="#c41e3a")
+            else:
+                self.card_label.config(text=english, fg="#2c5aa0")
+        
+        self.category_label.config(text=f"Category: {category}")
+        self.progress_label.config(text=f"Card {self.current_index + 1} / {len(self.current_cards)}")
+    
+    def flip_card(self):
+        self.is_flipped = not self.is_flipped
+        self.show_card()
+    
+    def next_card(self):
+        if not self.current_cards:
+            return
+        self.current_index = (self.current_index + 1) % len(self.current_cards)
+        self.is_flipped = False
+        self.show_card()
+    
+    def prev_card(self):
+        if not self.current_cards:
+            return
+        self.current_index = (self.current_index - 1) % len(self.current_cards)
+        self.is_flipped = False
+        self.show_card()
+    
+    def shuffle_cards(self):
+        if self.current_cards:
+            random.shuffle(self.current_cards)
+            self.current_index = 0
+            self.is_flipped = False
+            self.show_card()
+    
+    def change_category(self, event=None):
+        category = self.category_var.get()
+        
+        if category == "All Categories":
+            self.current_cards = self.all_cards.copy()
+        else:
+            self.current_cards = [(r, e, category) for r, e in self.vocabulary[category]]
+        
+        random.shuffle(self.current_cards)
+        self.current_index = 0
+        self.is_flipped = False
+        self.show_card()
+    
+    def toggle_direction(self):
+        self.show_russian = not self.show_russian
+        if self.show_russian:
+            self.direction_var.set("Russian → English")
+        else:
+            self.direction_var.set("English → Russian")
+        self.is_flipped = False
+        self.show_card()
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = FlashcardApp(root)
+    root.mainloop()
